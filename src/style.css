@@ -1,0 +1,175 @@
+:root {
+  --bg: #04030a;
+  --ink: #e9e4ff;
+  --muted: #8f88b5;
+  --accent: #9b7bff;
+  --card: rgba(30, 22, 60, 0.55);
+  --line: rgba(155, 123, 255, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+#app canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.start {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60, 30, 110, 0.35), rgba(4, 3, 10, 0.85) 70%);
+  z-index: 10;
+  padding: 16px;
+}
+
+.start.hidden {
+  display: none;
+}
+
+.start-inner {
+  max-width: 720px;
+  text-align: center;
+}
+
+.start h1 {
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: clamp(28px, 6vw, 52px);
+  margin: 0 0 8px;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.level-card {
+  width: 240px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.level-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(155, 123, 255, 0.35);
+}
+
+.level-card h3 {
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.level-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(20, 14, 40, 0.8);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0716;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hint {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  font: 12px/1.5 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  color: var(--ink);
+  background: rgba(8, 6, 18, 0.55);
+  border: 1px solid rgba(155, 123, 255, 0.2);
+  padding: 8px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: pre;
+  z-index: 5;
+}
+
+.crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(233, 228, 255, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hidden {
+  display: none;
+}
+
+.lil-gui.root {
+  z-index: 6;
+}
+
+.exit-vr {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+}

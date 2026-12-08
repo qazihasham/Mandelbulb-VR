@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fractal Worlds</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <section id="start" class="start">
+      <div class="start-inner">
+        <h1>Fractal Worlds</h1>
+        <p class="tagline">Drift through infinite structure.</p>
+        <div id="levels" class="levels"></div>
+        <div class="actions">
+          <button id="fly-desktop" class="btn">Fly on desktop</button>
+          <button id="enter-vr" class="btn primary" disabled>Checking VR…</button>
+        </div>
+        <p class="hint">
+          Desktop: click to capture the mouse · WASD thrust · Space / Ctrl up &amp; down · Shift brake · E boost · Esc
+          for the menu<br />
+          Quest: left stick thrust · right stick up/down &amp; turn · grip brake · right trigger boost · Y menu
+        </p>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden"></div>
+    <div id="crosshair" class="crosshair hidden"></div>
+    <button id="exit-vr" class="btn primary exit-vr hidden">Exit VR (Esc)</button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

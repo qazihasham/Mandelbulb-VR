@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Copyrighted personal audio — never commit or deploy publicly.
+public/music/
+*.local
+CLAUDE.md
+AGENTS.md
+SPEC.md
